@@ -10,10 +10,10 @@ This is designed to be run on server restart, for example by Task Scheduler.
 
 ## Usage
 > Test-InterfaceStatus.ps1  
-> -MonitoredInterface "<interface-name>"  
+> -MonitoredInterface "\<interface-name>"  
 > [-TargetState "DomainAuthenticated" | "Private" | "Public"]  
 > [-ResolutionAction "Restart"]  
-> [-RestartServices] [-ServicesList "<service-name>","<service-name>"]
+> [-RestartServices] [-ServicesList "\<service-name>","\<service-name>"]
 
 ## Explanation
 `-MonitoredInterface`  
