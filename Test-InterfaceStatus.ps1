@@ -36,24 +36,22 @@ param(
 
   [Parameter(Mandatory,
   HelpMessage="Sets the target state for the interface's network category.")]
-  [ValidateSetAttribute("DomainAuthenticated","Private","Public")]
+  [System.Management.Automation.ValidateSetAttribute("DomainAuthenticated","Private","Public")]
   [String]
   $TargetState = "DomainAuthenticated",
 
   [Parameter(Mandatory,
   HelpMessage="Indicates the desired recovery action.")]
-  [ValidateSetAttribute("Restart")]
+  [System.Management.Automation.ValidateSetAttribute("Restart")]
   [String]
   $ResolutionAction = "Restart",
 
   [Parameter(Mandatory,
-  ParameterSetName="AddServices",
   HelpMessage="Enables service restart after connection recovery.")]
   [Switch]
   $RestartServices,
 
   [Parameter(Mandatory,
-  ParameterSetName="AddServices",
   HelpMessage="List of service names to restart.")]
   [String[]]
   $ServicesList
