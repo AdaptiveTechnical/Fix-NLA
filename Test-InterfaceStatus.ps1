@@ -34,14 +34,14 @@ param(
   [String]
   $MonitoredInterface,
 
-  [Parameter(Mandatory,
+  [Parameter(
   HelpMessage="Sets the target state for the interface's network category.")]
   [System.Management.Automation.ValidateSetAttribute("DomainAuthenticated","Private","Public")]
   [String]
   $TargetState = "DomainAuthenticated",
 
-  [Parameter(Mandatory,
-  HelpMessage="Indicates the desired recovery action.")]
+  [Parameter(
+  HelpMessage="Indicates the desired recovery action for the network adapters.")]
   [System.Management.Automation.ValidateSetAttribute("Restart")]
   [String]
   $ResolutionAction = "Restart",
@@ -65,6 +65,10 @@ If ((Get-NetConnectionProfile -InterfaceAlias $MonitoredInterface).NetworkCatego
   exit 0
 }
 
+If ($RestartServices -and (($null -eq $ServicesList) -or ($ServicesList.Count -eq 0))){
+  exit 1
+}
+
 while ((Get-NetConnectionProfile -InterfaceAlias $MonitoredInterface).NetworkCategory -ne $TargetState) {
   switch ( $ResolutionAction ){
     "Restart" {
@@ -77,6 +81,10 @@ while ((Get-NetConnectionProfile -InterfaceAlias $MonitoredInterface).NetworkCat
 
 If ($RestartServices){
   ForEach ($service in $ServicesList){
-    Restart-Service -Name $service
+    If ([string]::IsNullOrEmpty($service)){
+      continue
+    } Else {
+      Restart-Service -Name $service
+    }
   }
 }
