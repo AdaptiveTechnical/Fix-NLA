@@ -25,7 +25,7 @@ Defaults to "DomainAuthenticated" if not specified.
 
 `-ResolutionAction`  
 The action that should be taken if the interface is not in the desired state.  
-Default to "Restart" if not specified.  
+Defaults to "Restart" if not specified.  
 (Currently, only "Restart" is supported.)
 
 `-RestartServices`  
